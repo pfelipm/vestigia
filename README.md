@@ -1,5 +1,3 @@
-<p align="center"><img src="docs/banner.jpg" alt="VESTIGIA: un héroe con capa roja lleva una luz bajo la tormenta, entre los pies de un gigante de piedra" width="100%"></p>
-
 # VESTIGIA
 
 Demo de 64k para Linux x86-64. Un único ejecutable de menos de 65.536 bytes que
