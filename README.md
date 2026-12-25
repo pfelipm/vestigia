@@ -5,9 +5,9 @@ genera en tiempo real un mundo 3D y su banda sonora, sin ningún archivo externo
 Homenaje al silencio, la escala y la melancolía de los juegos de Fumito Ueda, con
 personajes, criatura y música originales.
 
-<p align="center"><a href="https://youtu.be/3Q_3KQSnDr0"><img src="docs/video.jpg" alt="Ver VESTIGIA en YouTube" width="720"></a></p>
+<p align="center"><a href="https://youtu.be/PbqdCHatYck"><img src="docs/video.jpg" alt="Ver VESTIGIA en YouTube" width="720"></a></p>
 
-<p align="center"><strong><a href="https://youtu.be/3Q_3KQSnDr0">▶ Ver el vídeo en YouTube</a></strong> (4:16, 60 fps)</p>
+<p align="center"><strong><a href="https://youtu.be/PbqdCHatYck">▶ Ver el vídeo en YouTube</a></strong> (4:16, 60 fps)</p>
 
 ⚠️ Contiene relámpagos y fundidos a blanco.
 
