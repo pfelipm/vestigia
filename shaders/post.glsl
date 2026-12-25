@@ -29,7 +29,7 @@ void main(){
   vec2 e=1./R;vec3 bl=(textureLod(tH,u+vec2(e.x,0),0.).xyz+textureLod(tH,u-vec2(e.x,0),0.).xyz+textureLod(tH,u+vec2(0,e.y),0.).xyz+textureLod(tH,u-vec2(0,e.y),0.).xyz)*.25;
   c=max(c+(c-bl)*.35,min(c,bl)*.6);
   // desenfoque: foco en la criatura en los planos cortos
-  float ap=sh==4?1.:sh==16?.8:sh==14?.6:sh==9||sh==19?.45:sh==3?.4:0.;
+  float ap=sh==4?1.:sh==16?.8:sh==14?.6:sh==9?.45:sh==19?.45*ss(17.,6.,lt):sh==3?.4:0.;
   if(ap>0.){float fo=length(kp+vec3(0,.8,0)-ro);if(sh==14)fo=8.;if(sh==16)fo=4.6;float co=ap*.013*sat(abs(1./fo-1./c0.w)*fo*1.2-.12);
     if(co>.0004){vec3 a=c;float w=1.;for(int i=0;i<18;i++){float r=sqrt((i+.5)/18.),an=i*2.39996+jd*6.28;vec2 o=vec2(cos(an)*R.y/R.x,sin(an))*r*co;vec4 s=textureLod(tH,u+o,1.);
       float k=s.w>fo*1.15||c0.w<fo?1.:.06;k*=1.+min(dot(s.xyz,vec3(.3)),3.);a+=s.xyz*k;w+=k;}c=a/w;}}

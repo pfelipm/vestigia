@@ -21,8 +21,8 @@ float n2(vec2 p){return nd(p).x;}
 float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n3(p);p=p*2.03+7.1;a*=.5;}return s;}
 float fbm2(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
 
-// ---- guion: 21 planos ----
-const float ST[22]=float[](0.,14.,28.,40.,50.,58.,72.,80.,90.,102.,114.,128.,140.,152.,160.,172.,182.,194.,206.,222.,236.,256.);
+// ---- guion: 20 planos ----
+const float ST[21]=float[](0.,14.,28.,40.,50.,58.,72.,80.,90.,102.,114.,128.,140.,152.,160.,172.,182.,194.,206.,222.,256.);
 int sh;float lt,ld,s01;           // plano, tiempo local, duracion, progreso
 vec3 L;                           // direccion al sol
 vec3 kp;float ka,kw;int km;       // criatura: pos, angulo, fase de paso, modo (0 anda 1 alza 2 escala 3 arrodilla 4 sentada 5 toca)
@@ -30,7 +30,7 @@ vec3 cO;float cw,cr,cm;           // coloso: origen, fase, erguido, modo
 float eI;vec3 eP;                 // brasa
 float qk;                         // temblor
 void script(float t){
-  sh=0;for(int i=1;i<21;i++)if(t>=ST[i])sh=i;
+  sh=0;for(int i=1;i<20;i++)if(t>=ST[i])sh=i;
   lt=t-ST[sh];ld=ST[sh+1]-ST[sh];s01=lt/ld;
   kp=vec3(0);ka=0.;kw=t*6.2832;km=0;cO=vec3(0);cw=0.;cr=1.;cm=0.;eI=1.;qk=0.;
   L=vec3(.42,.16,.86);
@@ -54,6 +54,7 @@ void script(float t){
   L=normalize(L);
 }
 vec3 mx(vec3 a,vec3 b){return mix(a,b,s01);}
+vec3 bz(vec3 a,vec3 b,vec3 c,vec3 d){return mix(mx(mx(a,b),mx(b,c)),mx(mx(b,c),mx(c,d)),s01);}
 // camara: usa script() ya evaluado
 void cam(float t,out vec3 ro,out mat3 M,out float fv){
   script(t);vec3 a,b;fv=1.5;float e=ss(0.,1.,s01),z=kp.z;
@@ -76,8 +77,8 @@ void cam(float t,out vec3 ro,out mat3 M,out float fv){
   if(sh==16){float w=.55+lt*.075;ro=vec3(0,44.,0)+vec3(sin(w)*4.7,1.3-e*.75,cos(w)*4.7);b=vec3(0,43.45,-.6);fv=1.4;}
   if(sh==17){ro=mix(vec3(-7,33,34),vec3(-14,17,92),ss(0.,.75,s01));b=mix(vec3(0,37,0),vec3(0,25,0),ss(0.,.6,s01));fv=1.35;}
   if(sh==18){ro=mix(vec3(26,35.6,21),vec3(17,35.7,17.5),e);b=mix(vec3(0,35.7,8.),vec3(-.5,35.9,9.4),e);fv=1.35;}
-  if(sh==19){ro=mix(vec3(-13.2,3.,20.5),vec3(-15.5,3.4,27),e);b=mix(vec3(-8.4,2.7,12.5),vec3(-3.5,8.6,6),e);fv=mix(1.5,1.1,e);}
-  if(sh==20){ro=mix(vec3(-24,6,44),vec3(-52,34,120),s01*s01*(1.6-.6*s01));b=mix(vec3(0,11,0),vec3(0,24,-20),e);fv=1.4;}
+  // epilogo: un unico alejamiento continuo (bezier)
+  if(sh==19){ro=bz(vec3(-13.2,3.,20.5),vec3(-15.5,3.4,27),vec3(-24,8,48),vec3(-52,34,120));b=bz(vec3(-8.4,2.7,12.5),vec3(-3.5,8.6,6),vec3(0,11,0),vec3(0,24,-20));fv=1.4-.9*s01*(1.-s01);}
   // respiracion de camara en mano + temblor
   vec3 w=vec3(sin(t*.7)+sin(t*1.13),sin(t*.9+2.)+sin(t*.53),0)*.004*length(b-ro)*.35;
   w+=qk*.02*length(b-ro)*.4*(vec3(n3(vec3(t*9.,0,0)),n3(vec3(0,t*11.,9)),0)-.5);
